@@ -1,0 +1,21 @@
+id,name,price,category
+1,Margherita,7.99,0
+2,Pepperoni,8.99,0
+3,BBQ Chicken,9.49,0
+4,Veggie Delight,7.49,0
+5,Hawaiian,8.49,0
+6,Coke,1.99,1
+7,Pepsi,1.89,1
+8,Sprite,1.79,1
+9,Fanta,1.69,1
+10,Water Bottle,0.99,1
+11,Meat Lovers,10.99,0
+12,Caesar Salad,9.29,0
+13,Garlic Bread,6.99,0
+14,Root Beer,1.59,1
+15,Lemonade,1.69,1
+16,Chocolate Shake,2.49,1
+17,Mushroom,8.19,0
+18,Buffalo Wings,7.89,0
+19,Iced Tea,1.99,1
+20,Doner,8.09,1

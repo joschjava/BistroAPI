@@ -1,0 +1,29 @@
+spring.application.name: BistroAPI
+spring.datasource:
+  url: jdbc:postgresql://${postgres.host}:${postgres.port}/${postgres.database}?ApplicationName=${spring.application.name}
+  username: ${postgres.username}
+  password: ${postgres.password}
+  driver-class-name: org.postgresql.Driver
+
+postgres:
+  host: localhost
+  port: 5432
+  database: postgres
+  username: postgres
+  password: mysecretpassword
+
+app:
+  csv:
+    file-path: .
+    file-name: products.csv
+
+springdoc:
+  api-docs:
+    path: /documentation/v3/api-docs
+  swagger-ui:
+      path: /documentation
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    generate-ddl: true
