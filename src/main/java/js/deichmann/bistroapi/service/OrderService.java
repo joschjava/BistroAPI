@@ -1,7 +1,6 @@
 package js.deichmann.bistroapi.service;
 
 import js.deichmann.bistroapi.entity.OrderEntity;
-import js.deichmann.bistroapi.entity.OrderItemEntity;
 import js.deichmann.bistroapi.exception.OrderNotFoundException;
 import js.deichmann.bistroapi.exception.OrderValidationException;
 import js.deichmann.bistroapi.formatter.ReceiptFormatter;
@@ -11,13 +10,11 @@ import js.deichmann.bistroapi.model.OrderItem;
 import js.deichmann.bistroapi.model.PriceCalculation;
 import js.deichmann.bistroapi.model.responses.OrderDetailsResponse;
 import js.deichmann.bistroapi.model.responses.OrderSuccess;
-import js.deichmann.bistroapi.repository.OrderItemRepository;
 import js.deichmann.bistroapi.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -25,7 +22,6 @@ import java.util.Optional;
 public class OrderService {
 
     private final OrderRepository orderRepository;
-    private final OrderItemRepository orderItemRepository;
     private final ProductService productService;
     private final PriceCalculatorService priceCalculatorService;
 
@@ -34,8 +30,8 @@ public class OrderService {
         if (allById.isEmpty()) {
             throw new OrderNotFoundException("Invalid order id: " + id);
         }
-        List<OrderItemEntity> orderItems = orderItemRepository.findByOrderId(id);
-        Order order = OrderMapper.toDto(allById.get(), orderItems);
+
+        Order order = OrderMapper.toDto(allById.get());
         PriceCalculation priceCalculation = priceCalculatorService.calculatePrice(order);
         String receiptString = ReceiptFormatter.generateReceipt(priceCalculation);
         return new OrderDetailsResponse(order, receiptString);
@@ -47,12 +43,8 @@ public class OrderService {
         LocalDateTime now = LocalDateTime.now();
         order.setOrderTime(now);
 
-        OrderEntity save = orderRepository.save(new OrderEntity(order.getOrderTime()));
-
-        List<OrderItemEntity> orderItemEntityList = order.getOrderItems().stream().map(
-                orderItemDto -> new OrderItemEntity(save.getId(), orderItemDto.getQuantity(), orderItemDto.getProductId())
-        ).toList();
-        orderItemRepository.saveAll(orderItemEntityList);
+        OrderEntity orderEntity = OrderMapper.toEntity(order);
+        OrderEntity save = orderRepository.save(orderEntity);
 
         return new OrderSuccess(
                 save.getId(),
