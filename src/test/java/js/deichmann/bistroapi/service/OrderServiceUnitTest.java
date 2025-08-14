@@ -2,6 +2,7 @@ package js.deichmann.bistroapi.service;
 
 import js.deichmann.bistroapi.entity.OrderEntity;
 import js.deichmann.bistroapi.entity.OrderItemEntity;
+import js.deichmann.bistroapi.entity.ProductEntity;
 import js.deichmann.bistroapi.exception.OrderNotFoundException;
 import js.deichmann.bistroapi.exception.OrderValidationException;
 import js.deichmann.bistroapi.model.Order;
@@ -22,6 +23,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
@@ -55,14 +57,16 @@ public class OrderServiceUnitTest {
         OrderEntity orderEntity = new OrderEntity(ORDER_TIME);
         orderEntity.setId(ORDER_ID);
 
-        OrderItemEntity orderItemEntity = new OrderItemEntity(1L, ORDER_ID, 2, PRODUCT_ID);
-        List<OrderItemEntity> orderItems = List.of(orderItemEntity);
+        ProductEntity productEntity = new ProductEntity();
+        productEntity.setId(PRODUCT_ID);
+        OrderItemEntity orderItemEntity = new OrderItemEntity(1L, orderEntity, 2, PRODUCT_ID, productEntity);
+        Set<OrderItemEntity> orderItems = Set.of(orderItemEntity);
+        orderEntity.setItems(orderItems);
 
         PriceCalculation priceCalculation = new PriceCalculation();
         priceCalculation.setOrderId(ORDER_ID);
 
         Mockito.when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(orderEntity));
-        Mockito.when(orderItemRepository.findByOrderId(ORDER_ID)).thenReturn(orderItems);
         Mockito.when(priceCalculatorService.calculatePrice(any(Order.class))).thenReturn(priceCalculation);
 
         OrderDetailsResponse result = orderService.getOrderDetails(ORDER_ID);
@@ -72,7 +76,6 @@ public class OrderServiceUnitTest {
         assertThat(result.getReceiptString()).isNotNull();
 
         verify(orderRepository).findById(ORDER_ID);
-        verify(orderItemRepository).findByOrderId(ORDER_ID);
         verify(priceCalculatorService).calculatePrice(any(Order.class));
     }
 
@@ -105,7 +108,6 @@ public class OrderServiceUnitTest {
 
         Mockito.when(productService.existsById(PRODUCT_ID)).thenReturn(true);
         Mockito.when(orderRepository.save(any(OrderEntity.class))).thenReturn(savedOrderEntity);
-        Mockito.when(orderItemRepository.saveAll(any())).thenReturn(List.of());
 
         OrderSuccess result = orderService.createOrder(inputOrder);
 
@@ -116,7 +118,6 @@ public class OrderServiceUnitTest {
 
         verify(productService).existsById(PRODUCT_ID);
         verify(orderRepository).save(any(OrderEntity.class));
-        verify(orderItemRepository).saveAll(any());
     }
 
     @Test

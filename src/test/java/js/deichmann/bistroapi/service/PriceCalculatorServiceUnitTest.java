@@ -58,20 +58,25 @@ public class PriceCalculatorServiceUnitTest {
                 .build();
     }
 
-    private OrderItem createOrderItem(Long productId, int quantity) {
+    private OrderItem createOrderItem(Long productId, int quantity, Product product) {
         return OrderItem.builder()
                 .id(1L)
                 .quantity(quantity)
                 .productId(productId)
+                .product(product)
                 .build();
     }
 
     private OrderItem margheritaOrder(int quantity) {
-        return createOrderItem(MARGHERITA_ID, quantity);
+        return createOrderItem(MARGHERITA_ID, quantity, MARGHERITA);
+    }
+
+    private OrderItem pepperaoniOrder(int quantity) {
+        return createOrderItem(MARGHERITA_ID, quantity, PEPPERONI);
     }
 
     private OrderItem cokeOrder(int quantity) {
-        return createOrderItem(COKE_ID, quantity);
+        return createOrderItem(COKE_ID, quantity, COKE);
     }
 
     @ParameterizedTest
@@ -122,9 +127,9 @@ public class PriceCalculatorServiceUnitTest {
                 .id(1L)
                 .orderTime(BASE_DATE_TIME.withHour(18).withMinute(30))
                 .orderItems(List.of(
-                        createOrderItem(MARGHERITA_ID, 3),
-                        createOrderItem(PEPPERONI_ID, 4),
-                        createOrderItem(COKE_ID, 2)
+                        margheritaOrder(3),
+                        pepperaoniOrder(4),
+                        cokeOrder(2)
                 ))
                 .build();
 
@@ -144,9 +149,9 @@ public class PriceCalculatorServiceUnitTest {
                 .id(1L)
                 .orderTime(BASE_DATE_TIME.withHour(22).withMinute(30))
                 .orderItems(List.of(
-                        createOrderItem(MARGHERITA_ID, 3),
-                        createOrderItem(PEPPERONI_ID, 4),
-                        createOrderItem(COKE_ID, 2)
+                        margheritaOrder(3),
+                        pepperaoniOrder(4),
+                        cokeOrder(2)
                 ))
                 .build();
 

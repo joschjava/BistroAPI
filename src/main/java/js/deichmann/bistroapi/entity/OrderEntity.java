@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Entity
 @Table(name = "orders")
@@ -21,6 +22,9 @@ public class OrderEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @OneToMany(mappedBy = "orderEntity", cascade = CascadeType.ALL)
+    private Set<OrderItemEntity> items;
 
     @Column(nullable = false)
     private LocalDateTime timestamp;

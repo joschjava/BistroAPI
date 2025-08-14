@@ -22,7 +22,7 @@ public class Order {
     @Schema(
             description = "The id is set after posting"
     )
-    private long id;
+    private Long id;
     @Schema(
             description = "List of items included in this order",
             implementation = OrderItem.class
