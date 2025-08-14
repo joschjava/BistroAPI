@@ -106,13 +106,12 @@ class OrderControllerIntegrationTest {
         OrderEntity orderEntity = new OrderEntity(orderTime);
         orderEntity.setId(orderId);
 
-        OrderItemEntity orderItem = new OrderItemEntity(1L, orderEntity, 2, 1L);
-        ProductEntity product = new ProductEntity(1L, "Margherita",
+        ProductEntity productEntity = new ProductEntity(1L, "Margherita",
                 new BigDecimal("8.99"), ProductCategory.Pizza);
+        OrderItemEntity orderItem = new OrderItemEntity(1L, orderEntity, 2, 1L, productEntity);
         orderEntity.setItems(Set.of(orderItem));
 
         Mockito.when(orderRepository.findById(orderId)).thenReturn(Optional.of(orderEntity));
-        Mockito.when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 
         mockMvc.perform(get("/orders/{id}", orderId))
                 .andExpect(status().isOk())
@@ -120,7 +119,6 @@ class OrderControllerIntegrationTest {
                 .andExpect(jsonPath("$.receiptString").exists());
 
         verify(orderRepository).findById(orderId);
-        verify(productRepository).findById(1L);
     }
 
     @Test

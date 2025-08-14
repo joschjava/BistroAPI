@@ -12,8 +12,6 @@ import java.time.LocalTime;
 @AllArgsConstructor
 public class PriceCalculatorService {
 
-    private ProductService productService;
-
     private static final LocalTime HAPPY_HOUR_START = LocalTime.of(17, 0);
     private static final LocalTime HAPPY_HOUR_END = LocalTime.of(19, 0);
 
@@ -23,7 +21,7 @@ public class PriceCalculatorService {
         boolean happyHour = isHappyHour(order);
         for (OrderItem orderItem : order.getOrderItems()) {
             int quantity = orderItem.getQuantity();
-            Product product = productService.getProductById(orderItem.getProductId());
+            Product product = orderItem.getProduct();
             PriceCalculationItem priceCalculationItem = calculateItem(product, quantity, happyHour);
             accumulateTotals(priceCalculation, priceCalculationItem);
         }

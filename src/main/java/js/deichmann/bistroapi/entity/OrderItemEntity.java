@@ -1,6 +1,7 @@
 package js.deichmann.bistroapi.entity;
 
 import jakarta.persistence.*;
+import js.deichmann.bistroapi.model.Product;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,6 +27,11 @@ public class OrderItemEntity {
     @JoinColumn(name="order_id", nullable=false)
     private OrderEntity orderEntity;
     private Integer quantity;
+    @Column(name = "product_id", nullable = false)
     private Long productId;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "product_id", insertable = false, updatable = false)
+    private ProductEntity product;
 
 }

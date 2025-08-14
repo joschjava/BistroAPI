@@ -14,7 +14,8 @@ public class OrderItemMapper {
         return new OrderItem(
                 entity.getId(),
                 entity.getQuantity(),
-                entity.getProductId()
+                entity.getProductId(),
+                ProductMapper.toDto(entity.getProduct())
         );
     }
 }

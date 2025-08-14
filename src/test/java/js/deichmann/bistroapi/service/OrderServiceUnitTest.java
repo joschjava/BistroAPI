@@ -2,6 +2,7 @@ package js.deichmann.bistroapi.service;
 
 import js.deichmann.bistroapi.entity.OrderEntity;
 import js.deichmann.bistroapi.entity.OrderItemEntity;
+import js.deichmann.bistroapi.entity.ProductEntity;
 import js.deichmann.bistroapi.exception.OrderNotFoundException;
 import js.deichmann.bistroapi.exception.OrderValidationException;
 import js.deichmann.bistroapi.model.Order;
@@ -56,7 +57,9 @@ public class OrderServiceUnitTest {
         OrderEntity orderEntity = new OrderEntity(ORDER_TIME);
         orderEntity.setId(ORDER_ID);
 
-        OrderItemEntity orderItemEntity = new OrderItemEntity(1L, orderEntity, 2, PRODUCT_ID);
+        ProductEntity productEntity = new ProductEntity();
+        productEntity.setId(PRODUCT_ID);
+        OrderItemEntity orderItemEntity = new OrderItemEntity(1L, orderEntity, 2, PRODUCT_ID, productEntity);
         Set<OrderItemEntity> orderItems = Set.of(orderItemEntity);
         orderEntity.setItems(orderItems);
 

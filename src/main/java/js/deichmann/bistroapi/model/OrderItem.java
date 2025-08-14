@@ -36,5 +36,5 @@ public class OrderItem {
             """
     )
     private long productId;
-
+    private Product product;
 }
