@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class OrderItemEntity {
 
-    public OrderItemEntity(long orderId, int quantity, long productId) {
-        this.orderId = orderId;
+    public OrderItemEntity(OrderEntity orderEntity, int quantity, long productId) {
+        this.orderEntity = orderEntity;
         this.quantity = quantity;
         this.productId = productId;
     }
@@ -22,7 +22,9 @@ public class OrderItemEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long orderId;
+    @ManyToOne
+    @JoinColumn(name="order_id", nullable=false)
+    private OrderEntity orderEntity;
     private Integer quantity;
     private Long productId;
 

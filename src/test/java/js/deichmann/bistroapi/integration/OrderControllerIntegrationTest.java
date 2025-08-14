@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -94,7 +95,6 @@ class OrderControllerIntegrationTest {
 
         verify(productRepository).existsById(1L);
         verify(orderRepository).save(any(OrderEntity.class));
-        verify(orderItemRepository).saveAll(any());
     }
 
     @Test
@@ -106,12 +106,12 @@ class OrderControllerIntegrationTest {
         OrderEntity orderEntity = new OrderEntity(orderTime);
         orderEntity.setId(orderId);
 
-        OrderItemEntity orderItem = new OrderItemEntity(1L, orderId, 2, 1L);
+        OrderItemEntity orderItem = new OrderItemEntity(1L, orderEntity, 2, 1L);
         ProductEntity product = new ProductEntity(1L, "Margherita",
                 new BigDecimal("8.99"), ProductCategory.Pizza);
+        orderEntity.setItems(Set.of(orderItem));
 
         Mockito.when(orderRepository.findById(orderId)).thenReturn(Optional.of(orderEntity));
-        Mockito.when(orderItemRepository.findByOrderId(orderId)).thenReturn(List.of(orderItem));
         Mockito.when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 
         mockMvc.perform(get("/orders/{id}", orderId))
@@ -120,7 +120,6 @@ class OrderControllerIntegrationTest {
                 .andExpect(jsonPath("$.receiptString").exists());
 
         verify(orderRepository).findById(orderId);
-        verify(orderItemRepository).findByOrderId(orderId);
         verify(productRepository).findById(1L);
     }
 
